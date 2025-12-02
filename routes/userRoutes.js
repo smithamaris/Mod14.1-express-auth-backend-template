@@ -1,13 +1,15 @@
 const express = require("express");
 const { getAllUsers, getUserById, loginUser, registerUser } = require("../controllers/userController");
 
+const {authMiddleware, adminOnly} = require('../middlewares/auth')
+
 // Router
 const userRouter = express.Router();
 
 /**
  * GET /api/user/
  */
-userRouter.get("/", getAllUsers);
+userRouter.get("/", authMiddleware, adminOnly, getAllUsers);
 
 /**
  * GET /api/user/:id
